@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pepsi - Refresh Your World</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+      background: #0025ff;
+      color: white;
+      overflow-x: hidden;
+    }
+    section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .bottle {
+      position: absolute;
+      width: 200px;
+      height: auto;
+      z-index: 10;
+      bottom: -300px;
+      opacity: 0;
+    }
+
+    /* Slide backgrounds */
+    #slide1 { background: linear-gradient(180deg, #004cff, #00136f); }
+    #slide2 { background: linear-gradient(180deg, #00136f, #000); }
+    #slide3 { background: linear-gradient(180deg, #000, #004cff); }
+    #slide4 { background: linear-gradient(180deg, #004cff, #00aaff); }
+
+    footer {
+      text-align: center;
+      padding: 50px 0;
+      background: #000;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slides -->
+  <section id="slide1">
+    <img class="bottle" id="bottle1" src="https://i.postimg.cc/3NgmDY8k/pepsi-bottle.png" alt="Pepsi Bottle">
+    <h1>Welcome to Pepsi World</h1>
+    <p>Refreshing generations with the unbeatable taste of Pepsi.</p>
+  </section>
+
+  <section id="slide2">
+    <img class="bottle" id="bottle2" src="https://i.postimg.cc/3NgmDY8k/pepsi-bottle.png" alt="Pepsi Bottle">
+    <h1>Bold Taste</h1>
+    <p>As you scroll, the energy rises — feel the fizz of life.</p>
+  </section>
+
+  <section id="slide3">
+    <img class="bottle" id="bottle3" src="https://i.postimg.cc/3NgmDY8k/pepsi-bottle.png" alt="Pepsi Bottle">
+    <h1>Live for Now</h1>
+    <p>Scroll through the moments that refresh your world.</p>
+  </section>
+
+  <section id="slide4">
+    <img class="bottle" id="bottle4" src="https://i.postimg.cc/3NgmDY8k/pepsi-bottle.png" alt="Pepsi Bottle">
+    <h1>Taste the Moment</h1>
+    <p>Because every sip of Pepsi makes life a little more exciting.</p>
+  </section>
+
+  <footer>
+    © 2025 Pepsi | Refresh Your World
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const sections = document.querySelectorAll("section");
+    sections.forEach((section, index) => {
+      const bottle = section.querySelector(".bottle");
+
+      gsap.fromTo(bottle, 
+        { y: 200, opacity: 0, scale: 0.6 },
+        {
+          y: -100,
+          opacity: 1,
+          scale: 1,
+          scrollTrigger: {
+            trigger: section,
+            start: "top center",
+            end: "bottom center",
+            scrub: true
+          }
+        }
+      );
+    });
+  </script>
+
+</body>
+</html>
